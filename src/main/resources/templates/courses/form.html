@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Form</title>
+</head>
+<body>
+
+<a href="/courses">Back</a>
+<h2>Course Form</h2>
+
+<form th:action="${courseDto.id} == null ? @{/courses} : @{/courses/{id}(id=${courseDto.id})}"
+      th:object="${courseDto}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        <label>Name:</label>
+        <input type="text" th:field="*{courseName}" />
+        <div th:if="${#fields.hasErrors('courseName')}"
+             th:errors="*{courseName}"></div>
+    </div>
+
+    <div>
+        <label>Teacher:</label>
+        <select th:field="*{teacherId}">
+            <option value="">-- select teacher --</option>
+            <option th:each="t : ${teachers}"
+                    th:value="${t.id}"
+                    th:text="${t.teacherName}">
+            </option>
+        </select>
+        <div th:if="${#fields.hasErrors('teacherId')}"
+             th:errors="*{teacherId}"></div>
+    </div>
+
+    <div>
+        <label>Students:</label>
+        <select multiple th:field="*{studentIds}">
+            <option th:each="s : ${students}"
+                    th:value="${s.id}"
+                    th:text="${s.studentName}">
+            </option>
+        </select>
+        <div th:if="${#fields.hasErrors('studentIds')}"
+             th:errors="*{studentIds}"></div>
+    </div>
+
+    <button type="submit">Save</button>
+
+</form>
+
+</body>
+</html>

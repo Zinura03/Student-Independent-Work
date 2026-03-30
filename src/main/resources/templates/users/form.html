@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+</head>
+<body>
+
+<a href="/users">Back</a>
+<h2>User Form</h2>
+
+<form th:action="${userDto.id} == null ? @{/users} : @{/users/{id}(id=${userDto.id})}"
+      th:object="${userDto}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        <label>Username:</label>
+        <input type="text" th:field="*{userName}" />
+        <div th:if="${#fields.hasErrors('userName')}" th:errors="*{userName}"></div>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="text" th:field="*{email}" />
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

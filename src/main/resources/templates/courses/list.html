@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+</head>
+<body>
+
+<a href="/">Home</a>
+<h2>Courses</h2>
+
+<a href="/courses/new">Create Course</a>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Teacher</th>
+        <th>Students</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.courseName}"></td>
+        <td th:text="${c.teacher != null ? c.teacher.teacherName : '-'}"></td>
+
+        <td>
+            <span th:if="${c.students == null or #lists.isEmpty(c.students)}">
+                -
+            </span>
+
+            <span th:each="s : ${c.students}">
+                <span th:text="${s.studentName}"></span>
+                <span>, </span>
+            </span>
+        </td>
+
+        <td>
+            <a th:href="@{/courses/{id}/edit(id=${c.id})}">Edit</a>
+
+            <form th:action="@{/courses/{id}/delete(id=${c.id})}"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>

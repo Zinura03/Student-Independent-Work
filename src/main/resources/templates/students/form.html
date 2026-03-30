@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+</head>
+<body>
+
+<a href="/students">Back</a>
+<h2>Student Form</h2>
+
+<form th:action="${studentDto.id} == null ? @{/students} : @{/students/{id}(id=${studentDto.id})}"
+      th:object="${studentDto}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+
+    <div>
+        <label>Name:</label>
+        <input type="text" th:field="*{studentName}" />
+        <div th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></div>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="text" th:field="*{email}" />
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <div>
+        <label>User:</label>
+        <select th:field="*{userId}">
+            <option value="">-- select user --</option>
+            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.userName}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}"></div>
+    </div>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>

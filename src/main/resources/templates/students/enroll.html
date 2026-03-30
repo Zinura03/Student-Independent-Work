@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Enroll</title></head>
+<body>
+<a href="/students">Back</a>
+<h2 th:text="'Enroll: ' + ${student.studentName}"></h2>
+
+<form th:action="@{/students/{id}/enroll(id=${student.id})}" method="post">
+    <select name="courseId">
+        <option th:each="c : ${courses}"
+                th:value="${c.id}"
+                th:text="${c.courseName}">
+        </option>
+    </select>
+    <button type="submit">Enroll</button>
+</form>
+
+</body>
+</html>

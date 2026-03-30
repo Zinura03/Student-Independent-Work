@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Teachers</title></head>
+<body>
+<a href="/">Home</a>
+<h2>Teachers</h2>
+
+<a href="/teachers/new">Create Teacher</a>
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>ID</th>
+        <th>Teacher Name</th>
+        <th>User</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="t : ${teachers}">
+        <td th:text="${t.id}"></td>
+        <td th:text="${t.teacherName}"></td>
+        <td th:text="${t.user != null ? t.user.userName : '-'}"></td>
+        <td>
+            <a th:href="@{/teachers/{id}/edit(id=${t.id})}">Edit</a>
+            <form th:action="@{/teachers/{id}/delete(id=${t.id})}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
